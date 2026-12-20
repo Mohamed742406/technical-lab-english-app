@@ -1,0 +1,235 @@
+{
+  "report": {
+    "mode": "desktop",
+    "tabs": [
+      {
+        "label": "من الأساس",
+        "slug": "01-foundation",
+        "heading": "🧒 التعلم من الأساس / زي ما الطفل يتعلم يقرأ ويكتب — بس بكلمات المختبر. ابدأ بالحروف ثم التهجئة ثم المقاطع.",
+        "textLen": 445,
+        "buttons": 3,
+        "wide": 0,
+        "pageOverflowX": false,
+        "headerHeight": 231
+      },
+      {
+        "label": "مسار التعلم",
+        "slug": "02-path",
+        "heading": "🗺️ مسار التعلم / أكمل الوحدات بالترتيب — كل وحدة تفتح اللي بعدها",
+        "textLen": 1236,
+        "buttons": 19,
+        "wide": 0,
+        "pageOverflowX": false,
+        "headerHeight": 231
+      },
+      {
+        "label": "تحدي يومي",
+        "slug": "03-daily",
+        "heading": "🎯 تحدي اليوم / أكمل 3 تحديات واكسب نقاط إضافية!",
+        "textLen": 249,
+        "buttons": 10,
+        "wide": 0,
+        "pageOverflowX": false,
+        "headerHeight": 231
+      },
+      {
+        "label": "قواعد",
+        "slug": "04-grammar",
+        "heading": "📐 قواعد اللغة الإنجليزية / 50 درس من الصفر للاحتراف — كل درس عليه اختبار من المختبر",
+        "textLen": 2490,
+        "buttons": 50,
+        "wide": 0,
+        "pageOverflowX": false,
+        "headerHeight": 231
+      },
+      {
+        "label": "الأصوات",
+        "slug": "05-phonics",
+        "heading": "🔤 دروس الأصوات / تعلم كل الأصوات من الصفر — مصمم للمبتدئين",
+        "textLen": 1973,
+        "buttons": 30,
+        "wide": 0,
+        "pageOverflowX": false,
+        "headerHeight": 231
+      },
+      {
+        "label": "تدريب النطق",
+        "slug": "06-pronunciation",
+        "heading": "🎤 تدريب النطق / سجل صوتك وقارنه مع النطق الصحيح",
+        "textLen": 277,
+        "buttons": 6,
+        "wide": 0,
+        "pageOverflowX": false,
+        "headerHeight": 231
+      },
+      {
+        "label": "ألعاب",
+        "slug": "07-games",
+        "heading": "🎮 تعلم بالألعاب / تعلم وأنت بتلعب — طريقة ممتعة لحفظ المصطلحات",
+        "textLen": 275,
+        "buttons": 4,
+        "wide": 0,
+        "pageOverflowX": false,
+        "headerHeight": 231
+      },
+      {
+        "label": "تمرين",
+        "slug": "08-practice",
+        "heading": "🎯 تمرين الجمل / 1 / 12",
+        "textLen": 229,
+        "buttons": 8,
+        "wide": 0,
+        "pageOverflowX": false,
+        "headerHeight": 231
+      },
+      {
+        "label": "اختبار",
+        "slug": "09-quiz",
+        "heading": "📝 اختبر نفسك / اختار القسم اللي عايز تمتحن فيه",
+        "textLen": 269,
+        "buttons": 4,
+        "wide": 0,
+        "pageOverflowX": false,
+        "headerHeight": 231
+      },
+      {
+        "label": "كتابة",
+        "slug": "10-writing",
+        "heading": "✍️ امتحان الكتابة / اختار مستوى الصعوبة والقسم وابدأ اكتب بالإنجليزي",
+        "textLen": 295,
+        "buttons": 4,
+        "wide": 0,
+        "pageOverflowX": false,
+        "headerHeight": 231
+      },
+      {
+        "label": "تكرار للحفظ",
+        "slug": "11-repetition",
+        "heading": "✍️ التكرار للحفظ / الكلمة بالإنجليزي قدامك — اكتبها كذا مرة لحد ما تحفظ كتابتها عن ظهر قلب",
+        "textLen": 393,
+        "buttons": 11,
+        "wide": 0,
+        "pageOverflowX": false,
+        "headerHeight": 231
+      },
+      {
+        "label": "المفردات",
+        "slug": "12-vocab",
+        "heading": "🏗️ / اختبارات التربة",
+        "textLen": 2434,
+        "buttons": 188,
+        "wide": 0,
+        "pageOverflowX": false,
+        "headerHeight": 231
+      },
+      {
+        "label": "فلاش كارد",
+        "slug": "13-flashcards",
+        "heading": "🔁 بطاقات المراجعة / اضغط على البطاقة لقلبها",
+        "textLen": 256,
+        "buttons": 13,
+        "wide": 0,
+        "pageOverflowX": false,
+        "headerHeight": 231
+      },
+      {
+        "label": "محادثات",
+        "slug": "14-conversations",
+        "heading": "💬 المحادثات / حوارات واقعية بين فني ومشرف ومهندس في الموقع",
+        "textLen": 2208,
+        "buttons": 47,
+        "wide": 0,
+        "pageOverflowX": false,
+        "headerHeight": 231
+      },
+      {
+        "label": "تفاعلي",
+        "slug": "15-interactive",
+        "heading": "🎙️ تمرين المحادثة التفاعلية / اسمع سؤال المشرف وانطق رد الفني بصوتك مع تقييم النطق",
+        "textLen": 2661,
+        "buttons": 47,
+        "wide": 0,
+        "pageOverflowX": false,
+        "headerHeight": 231
+      },
+      {
+        "label": "قصص",
+        "slug": "16-stories",
+        "heading": "📖 قصص المختبر / قصص واقعية عن إجراءات الاختبار وتحضير العينات",
+        "textLen": 1662,
+        "buttons": 32,
+        "wide": 0,
+        "pageOverflowX": false,
+        "headerHeight": 231
+      },
+      {
+        "label": "قصص مصورة",
+        "slug": "17-illustrated",
+        "heading": "🎨 قصص مصورة تفاعلية / تعلم إجراءات الاختبار خطوة بخطوة مع صور وأسئلة",
+        "textLen": 571,
+        "buttons": 10,
+        "wide": 0,
+        "pageOverflowX": false,
+        "headerHeight": 231
+      },
+      {
+        "label": "أرقام",
+        "slug": "18-numbers",
+        "heading": "🔢 تدريب الأرقام والوحدات / تعلم قراءة الأرقام والوحدات المعملية بالإنجليزي",
+        "textLen": 932,
+        "buttons": 29,
+        "wide": 0,
+        "pageOverflowX": false,
+        "headerHeight": 231
+      },
+      {
+        "label": "إجراءات",
+        "slug": "19-procedures",
+        "heading": "📋 ترتيب خطوات الاختبار / رتب خطوات الاختبار بالترتيب الصحيح — بالسحب والإفلات",
+        "textLen": 299,
+        "buttons": 6,
+        "wide": 0,
+        "pageOverflowX": false,
+        "headerHeight": 231
+      },
+      {
+        "label": "تقارير",
+        "slug": "20-fillreport",
+        "heading": "📝 ملء تقارير المختبر / اختار تقرير وامأ الفراغات بالكلمات الصحيحة",
+        "textLen": 289,
+        "buttons": 4,
+        "wide": 0,
+        "pageOverflowX": false,
+        "headerHeight": 231
+      },
+      {
+        "label": "مواصفات",
+        "slug": "21-specs",
+        "heading": "📄 رفع مواصفة فنية / ارفع ملف PDF أو ملف نصي وهنساعدك تقرأه وتنطقه",
+        "textLen": 106,
+        "buttons": 0,
+        "wide": 0,
+        "pageOverflowX": false,
+        "headerHeight": 231
+      },
+      {
+        "label": "تقدمي",
+        "slug": "22-progress",
+        "heading": "📊 لوحة التقدم الشاملة / تتبع تقدمك في جميع الأقسام",
+        "textLen": 1156,
+        "buttons": 1,
+        "wide": 0,
+        "pageOverflowX": false,
+        "headerHeight": 231
+      }
+    ]
+  },
+  "log": {
+    "console": [],
+    "errors": [],
+    "http404": [],
+    "audio": [
+      "200 manifest.json"
+    ]
+  }
+}
