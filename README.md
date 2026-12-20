@@ -2,16 +2,16 @@
 
 النسخة الكاملة (٢٢ قسم) من منصة Lab English، مبنية بـ React + TypeScript + Vite، ومنشورة على GitHub Pages من جذر الريبو.
 
-- **الموقع:** https://mohamed742406.github.io/technical-lab-english-app/
-- **المصدر:** مجلد `app/`
-- **البناء:** من داخل `app/`
+- الموقع: https://mohamed742406.github.io/technical-lab-english-app/
+- المصدر: مجلد app/
+- الصوت: مقاطع Gacrux في assets/audio/clips/0001.mp3 … 1596.mp3، والمانيفست assets/audio/clips/manifest.json بيربط كل جملة برقم مقطعها. مفيش صوت من الجهاز خالص.
 
-```bash
-cd app
-npm install
-VITE_BASE=/technical-lab-english-app/ npx vite build
-cp -r dist/. ..
-```
+## البناء
 
-- **الصوت (Gacrux):** الكليبات في `audio/` والمانيفست `audio/manifest.json`. أي جملة ليها كليب بتتقرأ بصوت Gacrux، ولو الكليب لسه ماوصلش بترجع لصوت الجهاز.
-- **قائمة الأصوات:** `audio-order.json` (كل الجمل + الـkey) — يتولّد بـ `node app/scripts/audio-inventory.mjs`.
+cd app && npm install && VITE_BASE=/technical-lab-english-app/ npx vite build && cp -r dist/. ..
+
+## الأصوات
+
+- tts-map.tsv — رقم الجملة إلى مفتاح الجملة
+- lab-map.tsv — رقم الجملة إلى ملف الصوت
+- node app/scripts/audio-manifest.mjs tts-map.tsv lab-map.tsv

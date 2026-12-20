@@ -1,17 +1,15 @@
 /**
  * Gacrux voice player.
  *
- * Every spoken English line has a pre-generated clip in `public/audio/`
- * (voice: Gacrux, Gemini TTS). The manifest maps a stable key for each text
- * to its file. If a clip is missing — free text the user types, or a line
- * added later — we fall back to the device voice so nothing ever goes silent.
- *
- * Clip keys are produced by `scripts/audio-inventory.mjs`; keep the two in
- * sync (same normalize + hash).
+ * Every spoken English line has a pre-generated clip under
+ * `assets/audio/clips/<NNNN>.mp3` (voice: Gacrux, Gemini TTS).
+ * `manifest.json` maps a stable text key to its clip number, produced by
+ * `scripts/audio-manifest.mjs`. There is no device speech: if a text has no
+ * clip the button simply stays silent (and `hasClip()` lets a screen hide it).
  */
 
 const BASE = import.meta.env.BASE_URL;
-export const AUDIO_DIR = `${BASE}audio/`;
+export const AUDIO_DIR = `${BASE}assets/audio/clips/`;
 
 export type VoiceManifest = {
   voice: string;
@@ -23,7 +21,7 @@ let manifest: Record<string, string> | null = null;
 let state: "idle" | "loading" | "ready" | "missing" = "idle";
 const waiters: Array<() => void> = [];
 
-/** Text actually spoken at runtime — used by the audio inventory check. */
+/** Text actually spoken at runtime — used by the automated coverage check. */
 export const spokenLog: string[] = [];
 let missingLog: string[] = [];
 
@@ -32,7 +30,7 @@ export function normalizeForClip(text: string): string {
     .normalize("NFKC")
     .replace(/[\u2018\u2019]/g, "'")
     .replace(/[\u201C\u201D]/g, '"')
-    .replace(/[{}]/g, "")   // cloze markers: "Marshall {specimens}" -> "Marshall specimens"
+    .replace(/[{}]/g, "") // cloze markers: "Marshall {specimens}" -> "Marshall specimens"
     .replace(/\s+/g, " ")
     .trim();
 }
@@ -53,8 +51,17 @@ export function clipKey(text: string): string {
   return `${slug || "clip"}-${hash(norm)}`;
 }
 
+const listeners = new Set<() => void>();
+
+/** Screens that hide a sound button when there is no clip subscribe here. */
+export function subscribeVoice(fn: () => void): () => void {
+  listeners.add(fn);
+  return () => listeners.delete(fn);
+}
+
 function finish() {
   while (waiters.length) waiters.pop()!();
+  listeners.forEach((l) => l());
 }
 
 export function preloadVoice(): Promise<void> {
@@ -79,15 +86,8 @@ export function hasClip(text: string): boolean {
 }
 
 let audio: HTMLAudioElement | null = null;
-
-function deviceSpeak(text: string, rate: number) {
-  if (typeof speechSynthesis === "undefined") return;
-  speechSynthesis.cancel();
-  const u = new SpeechSynthesisUtterance(text);
-  u.lang = "en-US";
-  u.rate = rate;
-  speechSynthesis.speak(u);
-}
+/** Last clip played — used by the automated checks to confirm text to file. */
+let lastPlayed: { text: string; file: string } | null = null;
 
 /** App buttons use 0.5–1.0 for "slow → normal"; clips are generated at 1.0. */
 function toPlaybackRate(rate: number): number {
@@ -100,7 +100,6 @@ export function stopVoice() {
     audio.pause();
     audio.currentTime = 0;
   }
-  if (typeof speechSynthesis !== "undefined") speechSynthesis.cancel();
 }
 
 export function speakText(text: string, rate = 0.8) {
@@ -117,17 +116,16 @@ export function speakText(text: string, rate = 0.8) {
       missingLog.push(clean);
       if (missingLog.length > 2000) missingLog = [];
     }
-    deviceSpeak(clean, rate);
-    return;
+    return; // no clip, no sound — nothing falls back to the device voice
   }
 
-  if (typeof speechSynthesis !== "undefined") speechSynthesis.cancel();
   if (!audio) audio = new Audio();
   audio.pause();
   audio.src = `${AUDIO_DIR}${file}`;
+  lastPlayed = { text: clean, file };
   audio.preservesPitch = true;
   audio.playbackRate = toPlaybackRate(rate);
-  void audio.play().catch(() => deviceSpeak(clean, rate));
+  void audio.play().catch(() => {});
 }
 
 /** Diagnostic hook for the automated checks (no UI impact). */
@@ -137,6 +135,7 @@ export function voiceDebug() {
     clips: manifest ? Object.keys(manifest).length : 0,
     spoken: spokenLog.length,
     missing: Array.from(new Set(missingLog)),
+    last: lastPlayed,
   };
 }
 

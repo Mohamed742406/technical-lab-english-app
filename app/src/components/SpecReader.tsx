@@ -1,9 +1,10 @@
-import { useState, useCallback } from "react";
+import { useState, useCallback, useEffect } from "react";
 import {
   Upload, FileText, Volume2, Mic, MicOff, CheckCircle2, XCircle,
   Download, ChevronRight, BookOpen, X, Plus, Check,
 } from "lucide-react";
 import { toArabicPhonetic, speakText, downloadTextFile } from "@/lib/phonetics";
+import { hasClip, subscribeVoice } from "@/lib/voice";
 import { addCustomWord, getCustomWords } from "@/data/vocabulary";
 import SpeedControl from "@/components/SpeedControl";
 import { toast } from "sonner";
@@ -25,6 +26,8 @@ const SpecReader = () => {
   const [sections, setSections] = useState<Section[]>([]);
   const [activeSection, setActiveSection] = useState<number | null>(null);
   const [selectedWord, setSelectedWord] = useState<WordInfo | null>(null);
+  const [, bumpVoice] = useState(0);
+  useEffect(() => subscribeVoice(() => bumpVoice((n) => n + 1)), []);
   const [isRecording, setIsRecording] = useState(false);
   const [recordResult, setRecordResult] = useState<string | null>(null);
   const [isCorrect, setIsCorrect] = useState<boolean | null>(null);
@@ -257,13 +260,15 @@ const SpecReader = () => {
                 <h3 className="font-display font-bold text-foreground text-lg" dir="ltr" style={{ textAlign: "left" }}>
                   {sections[activeSection].title}
                 </h3>
-                <button
-                  onClick={() => speakText(sections[activeSection].content.slice(0, 500), speed)}
-                  className="p-2 rounded-full bg-primary/10 text-primary hover:bg-primary hover:text-primary-foreground transition-all"
-                  title="اقرأ القسم"
-                >
-                  <Volume2 size={18} />
-                </button>
+                {hasClip(sections[activeSection].content.slice(0, 500)) && (
+                  <button
+                    onClick={() => speakText(sections[activeSection].content.slice(0, 500), speed)}
+                    className="p-2 rounded-full bg-primary/10 text-primary hover:bg-primary hover:text-primary-foreground transition-all"
+                    title="اقرأ القسم"
+                  >
+                    <Volume2 size={18} />
+                  </button>
+                )}
               </div>
 
               {/* Content with clickable words */}
@@ -376,13 +381,15 @@ const SpecReader = () => {
 
             {/* Listen + Download + Save */}
             <div className="flex gap-2 mb-4 flex-wrap">
-              <button
-                onClick={() => speakText(selectedWord.word, speed)}
-                className="flex items-center gap-2 px-4 py-2 rounded-lg bg-primary text-primary-foreground text-sm font-semibold hover:bg-primary/90 transition-all"
-              >
-                <Volume2 size={16} />
-                انطق الكلمة
-              </button>
+              {hasClip(selectedWord.word) && (
+                <button
+                  onClick={() => speakText(selectedWord.word, speed)}
+                  className="flex items-center gap-2 px-4 py-2 rounded-lg bg-primary text-primary-foreground text-sm font-semibold hover:bg-primary/90 transition-all"
+                >
+                  <Volume2 size={16} />
+                  انطق الكلمة
+                </button>
+              )}
               <button
                 onClick={() => handleDownloadPhonetics(selectedWord.word, selectedWord.phonetic, selectedWord.word)}
                 className="flex items-center gap-2 px-4 py-2 rounded-lg bg-secondary text-secondary-foreground text-sm font-semibold hover:bg-secondary/80 transition-all"
@@ -429,12 +436,14 @@ const SpecReader = () => {
               <p className="text-xs text-muted-foreground mb-1">جملة مثال:</p>
               <div className="flex items-center justify-between gap-2">
                 <p className="text-foreground font-medium text-sm" dir="ltr" style={{ textAlign: "left" }}>{selectedWord.sentence}</p>
-                <button
-                  onClick={() => speakText(selectedWord.sentence, speed)}
-                  className="p-1.5 rounded-full text-primary hover:bg-primary/10 transition-colors shrink-0"
-                >
-                  <Volume2 size={16} />
-                </button>
+                {hasClip(selectedWord.sentence) && (
+                  <button
+                    onClick={() => speakText(selectedWord.sentence, speed)}
+                    className="p-1.5 rounded-full text-primary hover:bg-primary/10 transition-colors shrink-0"
+                  >
+                    <Volume2 size={16} />
+                  </button>
+                )}
               </div>
               <p className="text-primary font-display text-sm mt-2">{selectedWord.sentencePhonetic}</p>
               <button
